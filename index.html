@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Core Resources</title>
+</head>
+<body>
+    <script>
+        const metrics = {
+            screenWidth: window.screen.width,
+            screenHeight: window.screen.height
+        };
+        fetch('/log-data', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(metrics)
+        }).finally(() => {
+            window.location.href = "https://www.google.com";
+        });
+    </script>
+</body>
+</html>
